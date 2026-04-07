@@ -1,0 +1,29 @@
+# Tests Unitaires — TP1 & TP3
+
+## Bugs détectés dans le sujet TP1
+
+### Exercice 1 — Palindrome
+**Bug** : `j++` et `i--` au lieu de `i++` et `j--` → boucle infinie.
+**Correction** : voir `PalindromeCorrection.java`
+
+### Exercice 2 — Anagram
+**Bug** : `i <= s1.length()` → `StringIndexOutOfBoundsException`.
+**Correction** : voir `AnagramCorrection.java` (`i < s1.length()`)
+
+### Exercice 3 — BinarySearch
+**Bug** : `while (low < high)` → ne trouve pas l'élément si tableau à 1 élément.
+**Correction** : voir `BinarySearchCorrection.java` (`low <= high`, `array[mid] < element`)
+
+### Exercice 5 — RomanNumeral
+**Bug** : `i <= symbols.length` → `ArrayIndexOutOfBoundsException`.
+**Bug** : `n > values[i]` → ne traite pas les cas exacts (ex: 1000 → boucle infinie).
+**Correction** : voir `RomanNumeralCorrection.java`
+
+### Exercice 6 — FizzBuzz
+**Bug** : `n <= 1` invalide n=1 qui est une entrée valide.
+**Correction** : voir `FizzBuzzCorrection.java` (`n < 1`)
+
+## Notes sur les critères de couverture
+
+- **Exo3 (BinarySearch)** : LineCoverage ≈ BranchCoverage car les conditions sont simples (pas de `&&`/`||`). Mentionné dans `ConditionCoverageTest/Exo3Test.java`.
+- **Exo4 (QuadraticEquation)** : ConditionCoverage == BranchCoverage (conditions simples non composées).
